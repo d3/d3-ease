@@ -66,3 +66,9 @@ it("easeCircleInOut(t) coerces t to a number", () => {
   assert.strictEqual(easeCircleInOut(".9"), easeCircleInOut(0.9));
   assert.strictEqual(easeCircleInOut({valueOf: function() { return 0.9; }}), easeCircleInOut(0.9));
 });
+
+it("circular easing preserves small positive changes near the start", () => {
+  assert.strictEqual(easeCircleIn(1e-9), 5e-19);
+  assert.strictEqual(easeCircleInOut(1e-9), 1e-18);
+  assert.strictEqual(easeCircleOut(5e-19), 1e-9);
+});
