@@ -1,8 +1,8 @@
-var pi = Math.PI,
-    halfPi = pi / 2;
+var halfPi = Math.PI / 2,
+    quarterPi = halfPi / 2;
 
 export function sinIn(t) {
-  return (+t === 1) ? 1 : 1 - Math.cos(t * halfPi);
+  return (t = +t) === 1 ? 1 : 2 * Math.sin(t * quarterPi) ** 2;
 }
 
 export function sinOut(t) {
@@ -10,5 +10,5 @@ export function sinOut(t) {
 }
 
 export function sinInOut(t) {
-  return (1 - Math.cos(pi * t)) / 2;
+  return Math.sin(t * halfPi) ** 2;
 }

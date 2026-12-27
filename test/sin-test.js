@@ -22,6 +22,12 @@ it("easeSinIn(t) returns the expected results", () => {
   assert.strictEqual(easeSinIn(1.0), 1.000000);
 });
 
+it("easeSinIn and easeSinInOut retain their quadratic behavior near zero", () => {
+  const t = 1e-9;
+  assertInDelta(easeSinIn(t) / (t * t), Math.PI * Math.PI / 8);
+  assertInDelta(easeSinInOut(t) / (t * t), Math.PI * Math.PI / 4);
+});
+
 it("easeSinIn(t) coerces t to a number", () => {
   assert.strictEqual(easeSinIn(".9"), easeSinIn(0.9));
   assert.strictEqual(easeSinIn({valueOf: function() { return 0.9; }}), easeSinIn(0.9));
